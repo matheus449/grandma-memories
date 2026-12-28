@@ -1,0 +1,366 @@
+
+    :root {
+      --gm-bg-center: #fdfaf2;
+      --gm-bg-edge: #efe4ce;
+      --gm-brown-dark: #5a3214;
+      --gm-brown-mid: #8b5a2b;
+      --gm-olive: #78824d;
+      --gm-olive-dark: #5d6738;
+      --gm-olive-line: #8f9668;
+      --gm-parchment-top: #faedd2;
+      --gm-parchment-bottom: #ecd5aa;
+      --gm-cream-text: #fcf7eb;
+    }
+
+
+
+    /* ===== CONTAINER PRINCIPAL DO MENU (OVERLAY) ===== */
+    .gm-menu-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background:
+        radial-gradient(circle at 50% 42%, var(--gm-bg-center) 0%, #f7efe0 52%, var(--gm-bg-edge) 100%);
+      transition: opacity 0.85s ease, transform 0.9s ease;
+    }
+
+    /* Textura sutil de papel aquarela */
+    .gm-menu-overlay::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      opacity: 0.22;
+      background-image: radial-gradient(#8b5a2b 0.45px, transparent 0.45px);
+      background-size: 24px 24px;
+    }
+
+    /* Efeito de entrada no jogo ao clicar em JOGAR */
+    .gm-menu-overlay.gm-exiting {
+      opacity: 0;
+      transform: scale(1.06);
+      pointer-events: none;
+    }
+
+    /* ===== PARTÍCULAS DOURADAS ===== */
+    .gm-particles {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    /* ===== MOLDURA BOTÂNICA RESPONSIVA ===== */
+    .gm-frame {
+      position: absolute;
+      inset: clamp(12px, 2.2vw, 26px);
+      pointer-events: none;
+      z-index: 2;
+    }
+
+    .gm-frame-border {
+      position: absolute;
+      inset: 0;
+      border: 1.5px solid var(--gm-olive-line);
+      border-radius: 26px;
+      opacity: 0.78;
+    }
+
+    /* Linha dupla interna sutil no topo e base */
+    .gm-frame-border::after {
+      content: "";
+      position: absolute;
+      inset: 5px;
+      border: 1px solid rgba(143, 150, 104, 0.35);
+      border-radius: 21px;
+    }
+
+    /* Ramos nos 4 cantos */
+    .gm-corner {
+      position: absolute;
+      width: clamp(54px, 7vw, 88px);
+      height: clamp(54px, 7vw, 88px);
+      color: var(--gm-olive);
+      background: radial-gradient(circle, var(--gm-bg-edge) 35%, transparent 72%);
+    }
+    .gm-corner.tl { top: -8px; left: -8px; }
+    .gm-corner.tr { top: -8px; right: -8px; transform: scaleX(-1); }
+    .gm-corner.bl { bottom: -8px; left: -8px; transform: scaleY(-1); }
+    .gm-corner.br { bottom: -8px; right: -8px; transform: scale(-1); }
+
+    /* ===== CONTROLES SUPERIORES (SOM E TELA CHEIA) ===== */
+    .gm-top-controls {
+      position: absolute;
+      top: clamp(26px, 4.2vw, 48px);
+      right: clamp(28px, 4.6vw, 56px);
+      z-index: 10;
+      display: flex;
+      gap: 12px;
+    }
+
+    .gm-icon-btn {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--gm-brown-dark);
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+      transition: transform 0.2s ease, background-color 0.2s ease, border-color 0.2s ease;
+    }
+
+    .gm-icon-btn:hover {
+      background-color: rgba(139, 90, 43, 0.1);
+      border-color: rgba(139, 90, 43, 0.25);
+      transform: translateY(-1px);
+    }
+
+    .gm-icon-btn svg {
+      width: 24px;
+      height: 24px;
+      fill: currentColor;
+    }
+
+    /* ===== CONTEÚDO CENTRAL (LOGO + BOTÕES) ===== */
+    .gm-center-content {
+      position: relative;
+      z-index: 5;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+      max-width: 680px;
+      padding: 20px;
+      gap: clamp(14px, 2.4vh, 26px);
+      animation: gmFadeUp 0.9s ease-out both;
+    }
+
+    @keyframes gmFadeUp {
+      from { opacity: 0; transform: translateY(14px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Área da Logo (GIF, Vídeo ou PNG) */
+    .gm-logo-wrap {
+      width: min(84vw, 540px);
+      max-height: 48vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+    }
+
+    /* mix-blend-mode: multiply remove o fundo branco do GIF/PNG automaticamente */
+    .gm-logo-media {
+      width: 100%;
+      max-height: 48vh;
+      object-fit: contain;
+      mix-blend-mode: multiply;
+      pointer-events: none;
+    }
+
+    /* Fallback visual caso o arquivo da logo ainda não esteja na pasta */
+    .gm-logo-fallback {
+      display: none;
+      text-align: center;
+      padding: 22px 28px;
+      border: 1.5px dashed rgba(139, 90, 43, 0.4);
+      border-radius: 16px;
+      background: rgba(255, 250, 240, 0.6);
+    }
+    .gm-logo-fallback h1 {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: clamp(2.4rem, 6vw, 4rem);
+      line-height: 0.92;
+      color: var(--gm-brown-dark);
+    }
+    .gm-logo-fallback h1 span {
+      display: block;
+      color: var(--gm-olive);
+    }
+    .gm-logo-fallback p {
+      margin-top: 10px;
+      font-size: 0.85rem;
+      color: var(--gm-brown-mid);
+    }
+
+    /* ===== PILHA DE BOTÕES ESTILO LIVRO DE HISTÓRIAS ===== */
+    .gm-buttons {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+      width: min(76vw, 270px);
+    }
+
+    .gm-btn {
+      position: relative;
+      width: 100%;
+      padding: 11px 24px;
+      font-family: 'Lora', Georgia, serif;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      cursor: pointer;
+      border-radius: 8px;
+      transition: transform 0.2s ease, box-shadow 0.2s ease, filter 0.2s ease;
+    }
+
+    /* Detalhe ornamental interno nos botões */
+    .gm-btn::before {
+      content: "";
+      position: absolute;
+      inset: 3px;
+      border-radius: 5px;
+      pointer-events: none;
+    }
+
+    /* Botão principal: JOGAR (Verde-oliva) */
+    .gm-btn-primary {
+      font-size: 1.15rem;
+      padding: 13px 28px;
+      color: var(--gm-cream-text);
+      background: linear-gradient(180deg, #879258 0%, var(--gm-olive) 55%, var(--gm-olive-dark) 100%);
+      border: 1.5px solid #4f582f;
+      box-shadow:
+        0 4px 12px rgba(79, 88, 47, 0.28),
+        inset 0 1px 0 rgba(255, 255, 255, 0.28);
+    }
+
+    .gm-btn-primary::before {
+      border: 1px solid rgba(252, 247, 235, 0.35);
+    }
+
+    /* Botões secundários: CONTINUAR e OPÇÕES (Pergaminho) */
+    .gm-btn-secondary {
+      font-size: 0.98rem;
+      width: 88%;
+      color: var(--gm-brown-dark);
+      background: linear-gradient(180deg, var(--gm-parchment-top) 0%, var(--gm-parchment-bottom) 100%);
+      border: 1.5px solid #a87b48;
+      box-shadow:
+        0 3px 8px rgba(90, 50, 20, 0.12),
+        inset 0 1px 0 rgba(255, 255, 255, 0.65);
+    }
+
+    .gm-btn-secondary::before {
+      border: 1px solid rgba(139, 90, 43, 0.28);
+    }
+
+    .gm-btn:hover:not(:disabled) {
+      transform: translateY(-2px);
+      filter: brightness(1.04);
+      box-shadow: 0 6px 16px rgba(90, 50, 20, 0.22);
+    }
+
+    .gm-btn:active:not(:disabled) {
+      transform: translateY(0);
+      filter: brightness(0.97);
+    }
+
+    .gm-btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+      filter: grayscale(0.3);
+    }
+
+    /* ===== RODAPÉ INTEGRADO À MOLDURA ===== */
+    .gm-footer {
+      position: absolute;
+      bottom: clamp(4px, 1.3vw, 17px);
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 6;
+      padding: 2px 16px;
+      background: var(--gm-bg-edge);
+      font-size: 0.78rem;
+      letter-spacing: 0.04em;
+      color: #7b5b3e;
+      white-space: nowrap;
+    }
+
+    /* ===== MODAL DE OPÇÕES ===== */
+    .gm-modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 10000;
+      background: rgba(58, 36, 18, 0.45);
+      backdrop-filter: blur(2px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .gm-modal-backdrop.gm-open {
+      display: flex;
+      animation: gmFadeIn 0.25s ease;
+    }
+
+    @keyframes gmFadeIn {
+      from { opacity: 0; }
+      to   { opacity: 1; }
+    }
+
+    .gm-modal {
+      width: min(92vw, 380px);
+      background: linear-gradient(180deg, #fcf6e8 0%, #f1e3c6 100%);
+      border: 2px solid #9d7141;
+      border-radius: 14px;
+      padding: 24px 26px;
+      box-shadow: 0 18px 40px rgba(45, 25, 10, 0.35);
+      text-align: center;
+    }
+
+    .gm-modal h2 {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 1.8rem;
+      color: var(--gm-brown-dark);
+      margin-bottom: 18px;
+    }
+
+    .gm-option-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      margin-bottom: 16px;
+      font-size: 0.95rem;
+    }
+
+    .gm-option-row input[type="range"] {
+      accent-color: var(--gm-olive);
+      width: 150px;
+      cursor: pointer;
+    }
+
+    .gm-modal-close {
+      margin-top: 8px;
+      width: 140px;
+    }
+  
+.gm-menu-overlay,.gm-modal-backdrop{font-family:Georgia,serif;color:var(--gm-brown-dark);user-select:none}
+.gm-menu-overlay[hidden],.gm-menu-overlay [hidden]{display:none!important}
+.gm-menu-overlay{overflow:auto;overscroll-behavior:contain}
+.gm-menu-overlay .gm-icon-btn{padding:0;min-height:40px}
+.gm-menu-overlay .gm-icon-btn:hover{background:rgba(139,90,43,.1)}
+.gm-menu-overlay .gm-btn-primary:hover,.gm-modal .gm-btn-primary:hover{background:linear-gradient(180deg,#879258,var(--gm-olive-dark))}
+.gm-menu-overlay .gm-btn-secondary:hover,.gm-modal .gm-btn-secondary:hover{background:linear-gradient(180deg,var(--gm-parchment-top),var(--gm-parchment-bottom))}
+.gm-menu-overlay .gm-logo-media{mix-blend-mode:normal;animation:gmLogoReveal 1.25s ease-out both}
+@keyframes gmLogoReveal{from{opacity:0;transform:scale(.95) translateY(6px)}to{opacity:1;transform:none}}
+.gm-logo-fallback{border:0;background:none}
+.gm-logo-fallback h1,.gm-modal h2{margin-top:0}
+.gm-option-row input[type=checkbox]{accent-color:var(--gm-olive);width:20px;height:20px}
+.gm-modal p{line-height:1.5;margin:0 0 20px}
+.gm-modal-actions{display:flex;gap:10px;justify-content:center}
+.gm-modal-actions button{width:auto;flex:1;letter-spacing:.04em;padding:11px 9px;font-size:.85rem}
+.gm-buttons button:focus-visible,.gm-icon-btn:focus-visible,.gm-modal button:focus-visible{outline:3px solid #b69757;outline-offset:4px}
+#gmParticles{width:100%;height:100%}
+@media(max-height:560px){.gm-center-content{gap:8px;padding:38px 16px 18px}.gm-logo-wrap,.gm-logo-media{max-height:34vh}.gm-buttons{gap:8px}.gm-btn{padding:8px 15px;min-height:39px}.gm-top-controls{top:19px;right:24px}}
+@media(prefers-reduced-motion:reduce){.gm-menu-overlay,.gm-center-content,.gm-logo-media,.gm-modal-backdrop,.gm-btn{animation:none!important;transition:none!important}}

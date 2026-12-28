@@ -1,0 +1,1 @@
+'use strict';const GMAnalytics={setup(){document.getElementById('gmPrivacyOptions')?.remove()},show(){},begin(){},end(){},tick(){},event(){return false},progress(){}};

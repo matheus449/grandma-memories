@@ -1,0 +1,7 @@
+.studio-loading #gmMenuOverlay{pointer-events:none}
+.studio-loading #gmBtnPlay:after{content:' · Carregando'}
+.studio-boot-error{position:fixed;bottom:24px;left:20px;right:20px;z-index:10000;padding:16px;background:#fff7e7;color:#5f4935;border-radius:12px;text-align:center}
+#gmQuality{font:inherit;font-size:14px;padding:8px 12px;color:#534435;background:#fff9ee;border:1px solid #c9b79a;border-radius:8px}
+body #world{filter:saturate(.94)}
+/* Slightly denser, quiet HUD with rounded edges, improved readability. */
+header .brand,header .wallet{box-shadow:0 5px 22px #251e1b21}

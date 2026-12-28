@@ -1,0 +1,9 @@
+HERANÇA DA VOVÓ — versão com dublagem
+
+Jogo web estático. Abra dist/index.html em um navegador com WebGL ou publique o conteúdo de dist em uma hospedagem estática. Não há dependências externas para instalar. As referências de voz são relativas e os efeitos sonoros originais foram preservados.
+
+Dublagem: 94 eventos mapeados, 93 gravações disponíveis. Os dois arquivos infantis recebidos em M4A foram convertidos para MP3. O arquivo AVO_055.mp3, não apontado no mapeamento enviado, foi preservado em extras sem ser acionado pelo jogo. O agradecimento de Seu Carlos utiliza apenas a legenda temporizada; para adicionar a gravação futuramente, coloque-a em dist/audio e configure a propriedade file de carlos_obrigado em dist/voice-data.js.
+
+A legenda acompanha o evento playing e termina com ended; o áudio indisponível, mudo ou bloqueado usa um tempo proporcional ao texto. Uma nova fala interrompe a anterior. Memórias podem ser ouvidas novamente no álbum. O progresso permanece no armazenamento local do navegador e pode ser transferido com o código de salvamento.
+
+O conteúdo falado não foi transcrito nem avaliado; o mapeamento e os textos foram usados conforme a documentação fornecida. A lógica de áudio foi testada com eventos simulados; a execução visual integral não foi confirmada porque o navegador de testes não disponibilizou WebGL.
